@@ -59,7 +59,7 @@ func (yopClient *YopClient) Request(request *request.YopRequest) (*response.YopR
 	return &yopResponse, nil
 }
 func initRequest(yopRequest *request.YopRequest) {
-	rid, _ := uuid.NewV4()
+	rid := uuid.Must(uuid.NewV4())
 	yopRequest.RequestId = rid.String()
 	log.Println("requestId:" + yopRequest.RequestId)
 	if 0 == len(yopRequest.ServerRoot) {

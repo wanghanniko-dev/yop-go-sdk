@@ -77,7 +77,7 @@ type PlatformPubKey struct {
 func BuildYopRequest() *YopRequest {
 	var isvPriKey = IsvPriKey{CertType: RSA2048}
 	var platformCert = PlatformPubKey{Value: YOP_PLATFORM_PUBLIC_KEY, CertType: RSA2048}
-	rid, _ := uuid.NewV4()
+	rid := uuid.Must(uuid.NewV4())
 	return &YopRequest{RequestId: rid.String(), IsvPriKey: isvPriKey, PlatformPubKey: platformCert, Params: map[string][]string{}, Headers: map[string]string{}, Files: map[string]*os.File{}}
 }
 
